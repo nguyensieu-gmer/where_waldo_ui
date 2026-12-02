@@ -1,7 +1,7 @@
 import { useState } from "react";
 import imagePath from "./assets/Netherlandish_Proverbs.jpg";
 import "./App.css";
-import { FindCircle } from "./components/FindCircle";
+import { FindCircle } from "./components/findCircle";
 import { CharactorList } from "./components/CharacterList";
 import { TargetBox } from "./components/TargetBox";
 
