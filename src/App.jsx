@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import imagePath from "./assets/Netherlandish_Proverbs.jpg";
 import "./App.css";
 import { FindCircle } from "./components/findCircle";
@@ -9,6 +9,7 @@ import { list } from "./assets/characterList";
 function App() {
   const [coordinate, setCoordinate] = useState(null);
   const [clientCoor, setClientCoor] = useState(null);
+  const imgRef = useRef(null);
   const radius = 5;
 
   const handleCoordinate = (e) => {
@@ -20,11 +21,20 @@ function App() {
     setCoordinate({ x, y });
     setClientCoor({ x: e.clientX, y: e.clientY });
   };
-
+  const handleClickAway = (e) => {
+    if (e.target !== imgRef.current) {
+      setCoordinate(null);
+      setClientCoor(null);
+    }
+  };
   return (
-    <div className="w-screen flex relative justify-center gap-4">
+    <div
+      onClick={handleClickAway}
+      className="w-screen flex relative justify-center gap-4"
+    >
       <div className="relative w-fit h-fit">
         <img
+          ref={imgRef}
           onClick={handleCoordinate}
           src={imagePath}
           alt="Netherlandish Proverbs"
