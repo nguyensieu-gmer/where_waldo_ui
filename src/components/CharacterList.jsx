@@ -1,6 +1,4 @@
-import { list } from "../assets/characterList";
-
-export function CharactorList() {
+export function CharactorList({ list }) {
   return (
     <ul>
       {list.map((item) => {
