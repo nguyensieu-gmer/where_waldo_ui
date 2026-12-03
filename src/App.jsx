@@ -4,10 +4,11 @@ import "./App.css";
 import { FindCircle } from "./components/findCircle";
 import { CharactorList } from "./components/CharacterList";
 import { TargetBox } from "./components/TargetBox";
+import { list } from "./assets/characterList";
 
 function App() {
-  const [count, setCount] = useState(0);
   const [coordinate, setCoordinate] = useState(null);
+  const [clientCoor, setClientCoor] = useState(null);
   const radius = 5;
 
   const handleCoordinate = (e) => {
@@ -17,10 +18,11 @@ function App() {
     const y = ((e.clientY - rect.top) / rect.height) * 100;
 
     setCoordinate({ x, y });
+    setClientCoor({ x: e.clientX, y: e.clientY });
   };
 
   return (
-    <div className="w-screen flex justify-center gap-4">
+    <div className="w-screen flex relative justify-center gap-4">
       <div className="relative w-fit h-fit">
         <img
           onClick={handleCoordinate}
@@ -35,11 +37,18 @@ function App() {
               left={coordinate.x}
               radius={radius}
             />
-            <TargetBox top={coordinate.y} left={coordinate.x} radius={radius} />
           </>
         )}
       </div>
-      <CharactorList />
+      {clientCoor && (
+        <TargetBox
+          top={clientCoor.y}
+          left={clientCoor.x}
+          radius={radius}
+          list={list}
+        />
+      )}
+      <CharactorList list={list} />
     </div>
   );
 }
