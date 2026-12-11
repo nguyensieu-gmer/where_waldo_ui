@@ -1,4 +1,28 @@
-export function TargetBox({ top, left, radius, list }) {
+export function TargetBox({ top, left, radius, list, coordinate }) {
+  const url = import.meta.env.VITE_API_URL || "?";
+  const handleClick = async (charId) => {
+    try {
+      const res = await fetch(`${url}/api/character/${charId}/check`, {
+        method: "post",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          positionX: coordinate.x,
+          positionY: coordinate.y,
+        }),
+      });
+      const data = await res.json();
+      console.log(data);
+      if (!res.ok) {
+        throw new Error(data.message || "Failed");
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   return (
     <div
       style={{ top: `${top}px`, left: `calc(${left}px + ${radius}vw)` }}
@@ -7,7 +31,11 @@ export function TargetBox({ top, left, radius, list }) {
       {list &&
         list.map((item) => {
           return (
-            <button className="bg-purple-600 hover:bg-purple-400" key={item.id}>
+            <button
+              onClick={() => handleClick(item.id)}
+              className="bg-purple-600 hover:bg-purple-400"
+              key={item.id}
+            >
               {item.name}
             </button>
           );
