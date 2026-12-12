@@ -8,7 +8,7 @@ export function FindCircle({ top, left, radius }) {
         height: `${radius}vw`,
       }}
       // notice: write in tailwind later
-      className={`rounded-full absolute outline-dashed outline-purple-700`}
+      className={`rounded-full absolute outline-dashed outline-pink-500`}
     ></div>
   );
 }
