@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
-import { FindCircle } from "./components/FindCircle";
 import { CharactorList } from "./components/CharacterList";
 import { TargetBox } from "./components/TargetBox";
-import { FoundCircle } from "./components/foundCircle";
+import { ImagePlayGround } from "./components/ImagePlayGround";
 
 function App() {
   const [coordinate, setCoordinate] = useState(null);
@@ -72,34 +71,14 @@ function App() {
       onClick={handleClickAway}
       className="w-screen flex relative justify-center gap-4"
     >
-      <div className="relative w-fit h-fit">
-        <img
-          ref={imgRef}
-          onClick={handleCoordinate}
-          src={image.url}
-          alt={image.name}
-        />
-        {foundedChar.map((character) => {
-          return (
-            <FoundCircle
-              key={character.id}
-              positionX={character.positionX}
-              positionY={character.positionY}
-              radius={radius}
-            />
-          );
-        })}
-        {coordinate && (
-          <>
-            {" "}
-            <FindCircle
-              top={coordinate.y}
-              left={coordinate.x}
-              radius={radius}
-            />
-          </>
-        )}
-      </div>
+      <ImagePlayGround
+        radius={radius}
+        coordinate={coordinate}
+        foundedChar={foundedChar}
+        handleCoordinate={handleCoordinate}
+        image={image}
+        imgRef={imgRef}
+      />
       {clientCoor && (
         <TargetBox
           top={clientCoor.y}
