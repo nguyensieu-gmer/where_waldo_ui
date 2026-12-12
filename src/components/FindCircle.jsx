@@ -6,12 +6,9 @@ export function FindCircle({ top, left, radius }) {
         left: `calc(${left}% - ${radius / 2}vw)`,
         width: `${radius}vw`,
         height: `${radius}vw`,
-        borderRadius: "50%",
-        position: "absolute",
-        outline: "5px dashed hotpink",
       }}
       // notice: write in tailwind later
-      className={`w-[${radius}vw] h-[${radius}vw] rounded-full absolute outline-dashed outline-purple-700`}
+      className={`rounded-full absolute outline-dashed outline-purple-700`}
     ></div>
   );
 }
