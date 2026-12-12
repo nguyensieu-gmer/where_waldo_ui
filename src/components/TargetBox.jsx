@@ -1,4 +1,12 @@
-export function TargetBox({ top, left, radius, list, coordinate }) {
+export function TargetBox({
+  top,
+  left,
+  radius,
+  list,
+  coordinate,
+  setFoundedChar,
+  foundedChar,
+}) {
   const url = import.meta.env.VITE_API_URL || "?";
   const handleClick = async (charId) => {
     try {
@@ -18,6 +26,12 @@ export function TargetBox({ top, left, radius, list, coordinate }) {
       if (!res.ok) {
         throw new Error(data.message || "Failed");
       }
+      if (data.isCorrect) {
+        setFoundedChar((prev) => [
+          ...prev,
+          { id: charId, positionX: coordinate.x, positionY: coordinate.y },
+        ]);
+      }
     } catch (error) {
       console.error(error);
     }
@@ -30,15 +44,16 @@ export function TargetBox({ top, left, radius, list, coordinate }) {
     >
       {list &&
         list.map((item) => {
-          return (
-            <button
-              onClick={() => handleClick(item.id)}
-              className="bg-purple-600 hover:bg-purple-400"
-              key={item.id}
-            >
-              {item.name}
-            </button>
-          );
+          if (!foundedChar.find((char) => char.id === item.id))
+            return (
+              <button
+                onClick={() => handleClick(item.id)}
+                className="bg-purple-600 hover:bg-purple-400"
+                key={item.id}
+              >
+                {item.name}
+              </button>
+            );
         })}
     </div>
   );
